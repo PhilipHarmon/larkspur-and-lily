@@ -1,0 +1,8 @@
+services:
+  # Larkspur and Lily — Jess's knitting site. Static single-page site, no API.
+  # Domain comes later (her call, after Christmas); deploy when Philip says go.
+  - type: web
+    name: larkspur-and-lily
+    env: static
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist

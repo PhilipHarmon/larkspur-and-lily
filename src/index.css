@@ -1,0 +1,325 @@
+/* ============================================================
+   LARKSPUR AND LILY — "Autumn yarn-shop window"
+   Deep pine ground, moss & sage panels, cream text,
+   harvest gold and rust accents. A running stitch is the
+   signature: dashed lines everywhere thread would go.
+   ============================================================ */
+
+:root {
+  --pine-deep: #1a2c17;
+  --pine-1: #22391f;
+  --pine-2: #2f4a2a;
+  --panel: #2c4727;
+  --panel-soft: #33512d;
+  --moss: #7d8f69;
+  --sage: #a8b596;
+  --cream: #f3ecd9;
+  --cream-dim: #cfc7a9;
+  --gold: #d9a441;
+  --gold-hi: #eec26e;
+  --rust: #b45a32;
+  --line: rgba(168, 181, 150, 0.35);
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'Newsreader', Georgia, 'Times New Roman', serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: linear-gradient(160deg, var(--pine-1) 0%, var(--pine-2) 55%, var(--pine-1) 100%);
+  background-attachment: fixed;
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--gold); color: var(--pine-deep); }
+
+a { color: var(--gold); text-decoration-color: rgba(217, 164, 65, 0.45); text-underline-offset: 3px; }
+a:hover { color: var(--gold-hi); }
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0 0 0.5em;
+}
+
+.measure {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+/* ---------- The running stitch ---------- */
+
+.stitch-divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+.stitch-divider::before,
+.stitch-divider::after {
+  content: '';
+  flex: 1;
+  border-top: 3px dashed rgba(217, 164, 65, 0.55);
+  border-radius: 3px;
+}
+.stitch-divider .stitch-ball { flex: 0 0 auto; opacity: 0.95; }
+
+/* ---------- Header ---------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(26, 44, 23, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 2px dashed rgba(217, 164, 65, 0.4);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  flex-wrap: wrap;
+  padding-top: 0.7rem;
+  padding-bottom: 0.7rem;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  color: var(--cream);
+}
+.brand:hover { color: var(--cream); }
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.site-nav { display: flex; flex-wrap: wrap; gap: 0.4rem 1.35rem; }
+.site-nav a {
+  color: var(--sage);
+  text-decoration: none;
+  font-size: 1.02rem;
+  font-weight: 500;
+  padding: 0.2rem 0;
+  border-bottom: 2px dashed transparent;
+}
+.site-nav a:hover { color: var(--gold-hi); border-bottom-color: rgba(217, 164, 65, 0.6); }
+
+/* ---------- Hero ---------- */
+
+.hero { padding: 4.5rem 0 3.5rem; }
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 3rem;
+  align-items: center;
+}
+.hero-kicker {
+  color: var(--gold);
+  font-style: italic;
+  font-size: 1.15rem;
+  margin: 0 0 0.75rem;
+}
+.hero h1 {
+  font-size: clamp(3rem, 8vw, 5.2rem);
+  font-weight: 700;
+  margin-bottom: 0.35em;
+}
+.hero-tagline {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  color: var(--sage);
+  margin: 0 0 1rem;
+}
+.hero-sub { font-size: 1.2rem; color: var(--cream); max-width: 34em; }
+.hero-for {
+  margin-top: 1.75rem;
+  display: inline-block;
+  border: 2px dashed rgba(217, 164, 65, 0.65);
+  border-radius: 999px;
+  padding: 0.35rem 1.1rem;
+  color: var(--gold-hi);
+  font-style: italic;
+}
+
+/* The framed spot where Philip's photo of Jess knitting will go. */
+.photo-frame {
+  border: 3px dashed rgba(217, 164, 65, 0.6);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(125, 143, 105, 0.35), transparent 55%),
+    radial-gradient(circle at 75% 80%, rgba(180, 90, 50, 0.22), transparent 50%),
+    var(--panel);
+  aspect-ratio: 4 / 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  text-align: center;
+  padding: 2rem;
+}
+.photo-frame p { margin: 0; color: var(--sage); font-style: italic; max-width: 22em; }
+.photo-frame .frame-title {
+  font-family: var(--font-display);
+  font-style: normal;
+  font-size: 1.3rem;
+  color: var(--cream);
+}
+
+/* ---------- Sections ---------- */
+
+.section { padding: 3.25rem 0 1rem; scroll-margin-top: 5.5rem; }
+.section-head { max-width: 44em; margin-bottom: 2rem; }
+.section-kicker {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.1rem;
+  margin: 0 0 0.3rem;
+  color: var(--gold);
+}
+.section h2 { font-size: clamp(2rem, 5vw, 2.9rem); }
+.section-intro { color: var(--cream-dim); font-size: 1.13rem; margin: 0; }
+.section-subhead {
+  font-size: 1.6rem;
+  margin: 2.5rem 0 1.25rem;
+  padding-top: 2rem;
+  border-top: 2px dashed var(--line);
+}
+
+/* ---------- Cards ---------- */
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.4rem;
+}
+.card {
+  background: linear-gradient(170deg, var(--panel-soft), var(--panel));
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 1.5rem 1.6rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+.card:hover { transform: translateY(-3px); border-color: rgba(217, 164, 65, 0.55); }
+.card h3 { font-size: 1.45rem; margin: 0; }
+.card-subtitle { color: var(--sage); font-style: italic; margin: -0.35rem 0 0; }
+.card-area {
+  align-self: flex-start;
+  background: rgba(125, 143, 105, 0.28);
+  border: 1px dashed rgba(168, 181, 150, 0.6);
+  color: var(--cream);
+  border-radius: 999px;
+  padding: 0.08rem 0.75rem;
+  font-size: 0.92rem;
+}
+.card p { margin: 0; }
+.card-blurb { color: var(--cream); }
+.card-meta { color: var(--cream-dim); font-size: 1rem; }
+.card-meta .meta-label { color: var(--gold); font-style: italic; margin-right: 0.4rem; }
+.card-note { color: var(--sage); font-style: italic; font-size: 1rem; }
+.card-links { margin-top: auto; padding-top: 0.6rem; display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; }
+.card-links a { font-weight: 600; }
+.card-links a::after { content: ' →'; }
+
+.tag-row { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.tag {
+  background: rgba(217, 164, 65, 0.16);
+  border: 1px solid rgba(217, 164, 65, 0.5);
+  color: var(--gold-hi);
+  border-radius: 999px;
+  padding: 0.05rem 0.7rem;
+  font-size: 0.9rem;
+}
+.flag {
+  background: var(--rust);
+  color: var(--cream);
+  border-radius: 10px;
+  padding: 0.45rem 0.8rem;
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* ---------- Gallery (From Her Needles) ---------- */
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.4rem;
+}
+.gallery-frame {
+  border: 3px dashed rgba(168, 181, 150, 0.5);
+  border-radius: 14px;
+  background: rgba(26, 44, 23, 0.35);
+  aspect-ratio: 4 / 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  text-align: center;
+  padding: 1.25rem;
+}
+.gallery-frame p { margin: 0; color: var(--sage); font-style: italic; font-size: 1rem; }
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  margin-top: 4rem;
+  background: var(--pine-deep);
+  padding: 2.75rem 0 3rem;
+  text-align: center;
+}
+.site-footer .footer-name { font-family: var(--font-display); font-size: 1.6rem; margin-bottom: 0.25rem; }
+.site-footer p { margin: 0.25rem 0; color: var(--cream-dim); }
+.site-footer .made-with {
+  font-style: italic;
+  color: var(--gold-hi);
+  font-size: 1.2rem;
+  margin-top: 1rem;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 820px) {
+  .hero { padding: 3rem 0 2.5rem; }
+  .hero-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .photo-frame { aspect-ratio: 4 / 3; max-width: 480px; }
+  .section { padding: 2.5rem 0 0.75rem; }
+}
+
+@media (max-width: 560px) {
+  body { font-size: 1.06rem; }
+  .measure { padding-left: 1.1rem; padding-right: 1.1rem; }
+  .stitch-divider { padding: 0 1.1rem; }
+  .header-inner { justify-content: center; text-align: center; }
+  .brand { margin: 0 auto; }
+  .site-nav { justify-content: center; gap: 0.3rem 1rem; }
+  .card-grid { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: 1fr 1fr; }
+  .card { padding: 1.3rem 1.25rem 1.15rem; }
+}
+
+@media (max-width: 380px) {
+  .gallery-grid { grid-template-columns: 1fr; }
+}
